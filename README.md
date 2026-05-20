@@ -16,8 +16,7 @@ A terminal-based Tic-Tac-Toe game built with python using Object-Oriented Progra
    ---------
    4 | 5 | 6
    ---------
-  ** 1 | 2 | 3**
-
+   1 | 2 | 3
 
 ## 🗂️ Project Structure
 
