@@ -53,11 +53,22 @@ class Game:
         current_player = self.get_current_player()
         current_symbol = self.get_current_symbol()
         print(f"{current_player}, IT'S YOUR TURN! ")
+        print("Choose cell: ")
         while True:
-            choice = int(input("Choose cell: "))
-            if 1 <= choice <= 9 and self.board.modify_board(choice, current_symbol):
-                break
-            print("Already taken!")
+            choice = int(input(""))
+            if not (1 <= choice <= 9):
+                clear_screen()
+                self.board.show_board()
+                print(
+                    f"Out of range, {current_player}, please choose cell between 1 and 9")
+                continue
+            if not (self.board.modify_board(choice, current_symbol)):
+                clear_screen()
+                self.board.show_board()
+                print(
+                    f"Invalid cell, {current_player}, please choose valid cell")
+                continue
+            break
 
     def switch_player(self):
         self.current_player_index ^= 1
